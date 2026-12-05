@@ -1,0 +1,6 @@
+/vendor/
+/node_modules/
+.wp-env.override.json
+phpcs.xml
+.notes/
+.claude/worktrees/

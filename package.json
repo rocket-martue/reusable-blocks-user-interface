@@ -1,0 +1,18 @@
+{
+	"name": "reusable-blocks-user-interface",
+	"private": true,
+	"description": "Development tools for the Reusable Blocks User Interface plugin.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"env:destroy": "wp-env destroy",
+		"wp": "wp-env run cli wp",
+		"i18n:pot": "wp-env run cli --env-cwd=wp-content/plugins/reusable-blocks-user-interface wp i18n make-pot . languages/reusable-blocks-user-interface.pot --exclude=vendor,node_modules",
+		"i18n:po": "wp-env run cli --env-cwd=wp-content/plugins/reusable-blocks-user-interface wp i18n update-po languages/reusable-blocks-user-interface.pot languages",
+		"i18n:mo": "wp-env run cli --env-cwd=wp-content/plugins/reusable-blocks-user-interface wp i18n make-mo languages"
+	},
+	"devDependencies": {
+		"@wordpress/env": "^12.3.0"
+	}
+}

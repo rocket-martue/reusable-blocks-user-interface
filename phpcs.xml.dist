@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<ruleset name="WordPress Custom Standard">
+	<description>Coding standards for the Reusable Blocks User Interface plugin.</description>
+
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="minimum_wp_version" value="5.7"/>
+	<config name="testVersion" value="8.2-"/>
+
+	<rule ref="WordPress">
+		<!-- The working tree is CRLF on Windows (core.autocrlf); the repository itself is LF. -->
+		<exclude name="Generic.Files.LineEndings"/>
+	</rule>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="reusable-blocks-user-interface"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="rbui"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- the_rubi_content() is a published function; renaming it would break sites that call it. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound">
+		<exclude-pattern>/functions/rbui-functions\.php</exclude-pattern>
+	</rule>
+
+	<!-- The widget runs the block content through core's "the_content" filter on purpose. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound">
+		<exclude-pattern>/functions/class-rbui-widget\.php</exclude-pattern>
+	</rule>
+</ruleset>
