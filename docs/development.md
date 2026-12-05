@@ -10,6 +10,7 @@
 | コーディング規約のチェック | PHP_CodeSniffer + WordPress Coding Standards + PHPCompatibilityWP | `phpcs.xml.dist`, `composer.json` |
 | 翻訳ファイルの更新 | wp-env 内の WP-CLI（`wp i18n`） | `package.json` の scripts |
 | 配布物からの除外 | `.distignore` | `.distignore` |
+| PR と `main` のチェック | GitHub Actions（phpcs、PHP 8.2〜8.6 での構文チェック。チェックだけで、自動修正はしない） | `.github/workflows/coding-standards.yml`, `.github/workflows/php-compatibility.yml` |
 | wordpress.org への公開 | GitHub Actions（`10up/action-wordpress-plugin-deploy`） | `.github/workflows/deploy.yml` |
 
 必要なもの: Docker Desktop、Node.js、PHP 8.2 以上、Composer。
