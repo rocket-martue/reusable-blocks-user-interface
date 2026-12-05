@@ -1,0 +1,81 @@
+name: Deploy to WordPress.org
+
+# Pushing a version tag (e.g. 1.0.9) publishes that version to WordPress.org.
+# Running the workflow by hand is always a dry run: nothing is committed to SVN.
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-wporg
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: ${{ github.event_name == 'push' && 'Deploy' || 'Dry run' }}
+    runs-on: ubuntu-latest
+    steps:
+      # Third-party actions are pinned to a commit because this job holds the SVN password.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Check that the tag is on main
+        if: github.event_name == 'push'
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::The tagged commit is not on main. Merge it first, then tag the commit on main."
+            exit 1
+          fi
+
+      - name: Check that the versions match
+        id: version
+        run: |
+          header() {
+            grep -m1 -iE "^[[:space:]]*\*[[:space:]]*$1:" reusable-blocks-user-interface.php | sed -E 's/^[^:]*:[[:space:]]*//' | tr -d '\r[:space:]'
+          }
+          readme() {
+            grep -m1 -iE "^$1:" readme.txt | sed -E 's/^[^:]*:[[:space:]]*//' | tr -d '\r[:space:]'
+          }
+          fail=0
+          same() {
+            echo "$1: plugin header \"$2\" / readme.txt \"$3\""
+            if [ -z "$2" ] || [ "$2" != "$3" ]; then
+              echo "::error::$1 differs between the plugin header and readme.txt."
+              fail=1
+            fi
+          }
+
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            version="$GITHUB_REF_NAME"
+          else
+            version="$(header 'Version')"
+          fi
+          echo "Releasing: $version"
+          same 'Version / Stable tag' "$(header 'Version')" "$(readme 'Stable tag')"
+          same 'Requires PHP' "$(header 'Requires PHP')" "$(readme 'Requires PHP')"
+          same 'Requires at least' "$(header 'Requires at least')" "$(readme 'Requires at least')"
+          if [ -z "$version" ] || [ "$version" != "$(header 'Version')" ]; then
+            echo "::error::The tag ($version) and the plugin header Version must be identical."
+            fail=1
+          fi
+          if [ "$fail" -ne 0 ]; then
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+        with:
+          dry-run: ${{ github.event_name != 'push' }}
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: reusable-blocks-user-interface
+          VERSION: ${{ steps.version.outputs.version }}
