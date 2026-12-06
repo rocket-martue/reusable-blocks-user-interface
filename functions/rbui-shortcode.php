@@ -5,6 +5,11 @@
  * @package reusable-blocks-user-interface
  */
 
+// Prevent direct access to this file.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Add shortcode.
  *
@@ -19,6 +24,10 @@ function rbui_shortcode( $atts ) {
 		$atts
 	);
 	$slug = $args['slug'];
+	// Show nothing when the slug is empty (an empty slug would not filter the query).
+	if ( ! is_string( $slug ) || '' === trim( $slug ) ) {
+		return '';
+	}
 	ob_start();
 	$args  = array(
 		'post_type' => array( 'wp_block' ),

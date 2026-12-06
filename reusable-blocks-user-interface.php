@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Reusable Blocks User Interface
  * Plugin URI: https://github.com/rocket-martue/reusable-blocks-user-interface
- * Description: This plugin adds "Reusable Blocks" to the admin menu for easy editing. It also allows you to easily insert blocks into your posts using a shortcode.
- * Version: 1.0.9
+ * Description: This plugin adds "Patterns" to the admin menu for easy editing. It also allows you to easily insert blocks into your posts using a shortcode.
+ * Version: 1.1.0
  * Tested up to: 7.2
  * Requires at least: 6.1
  * Requires PHP: 8.2
@@ -12,6 +12,7 @@
  * License: GPL2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: reusable-blocks-user-interface
+ * Domain Path: /languages
  *
  * @package reusable-blocks-user-interface
  */
@@ -46,3 +47,13 @@ require_once RBUI_PATH . '/functions/rbui-admin-menu.php';
 require_once RBUI_PATH . '/functions/rbui-functions.php';
 require_once RBUI_PATH . '/functions/rbui-shortcode.php';
 require_once RBUI_PATH . '/functions/class-rbui-widget.php';
+
+/**
+ * Register the Patterns widget.
+ *
+ * Called during the 'widgets_init' action.
+ */
+function rbui_register_widget() {
+	register_widget( 'Rbui_Widget' );
+}
+add_action( 'widgets_init', 'rbui_register_widget' );
