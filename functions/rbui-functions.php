@@ -5,6 +5,11 @@
  * @package reusable-blocks-user-interface
  */
 
+// Prevent direct access to this file.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Rbui_get function.
  *

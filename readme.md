@@ -12,7 +12,76 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 This plugin adds "Patterns" to the admin menu for easy editing. It also allows you to easily insert blocks into your posts using a shortcode.
 
+## Description
+
+This plugin adds a "Patterns" item to the admin menu, so you can open and edit your patterns (formerly known as reusable blocks) with one click.
+
+It also gives you three ways to show a pattern outside the block editor:
+
+- A shortcode
+- A widget
+- PHP functions for theme developers
+
+### Shortcode
+
+Use the `rbui` shortcode with the slug of the pattern:
+
+```
+[rbui slug="my-pattern"]
+```
+
+You do not have to look up the slug. The pattern list in the admin screen (Patterns) has a "Shortcode" column that shows the shortcode for each pattern. Copy it and paste it into a post, a page, or a Shortcode block.
+
+Visitors see only published patterns. If the pattern is password protected, the password form is shown instead of the content until the visitor enters the password.
+
+### Widget
+
+If your theme has widget areas, go to Appearance > Widgets (or Appearance > Customize > Widgets), add the "Patterns" widget provided by this plugin, and choose the pattern to show. The title is optional.
+
+Only published patterns that are not password protected are shown.
+
+### PHP functions
+
+`rbui_get( $slug )` returns the content of the pattern as a string. The blocks are not rendered and the `the_content` filters are not applied.
+
+`the_rubi_content( $slug )` outputs the same content after passing it through `wp_kses_post()`. Elements that are not allowed in post content, such as forms and scripts, are removed.
+
+Neither function renders blocks, so dynamic blocks that have no saved HTML (for example, the Search block) show nothing. To render the blocks, pass the content through `do_blocks()`:
+
+```php
+<?php echo do_blocks( rbui_get( 'my-pattern' ) ); ?>
+```
+
+If the pattern is password protected, `rbui_get()` returns the password form instead of the content until the visitor enters the password.
+
+## Installation
+
+1. In your admin screen, go to Plugins > Add New and search for "Reusable Blocks User Interface".
+2. Install and activate the plugin.
+3. Open "Patterns" in the admin menu.
+
+## Frequently Asked Questions
+
+### Where can I find the slug of a pattern?
+
+Open "Patterns" in the admin menu. The "Shortcode" column shows the shortcode, including the slug, for each pattern.
+
+### The widget shows nothing. Why?
+
+The widget shows only published patterns that are not password protected. Check that a pattern is selected in the widget settings and that the pattern is published.
+
 ## Changelog
+
+### Version 1.1.0
+- **Widget:** Rewrote the Patterns widget. Fixed the wrapper tags (before_widget / after_widget) being printed as text.
+- **Widget:** The title now uses the title markup of the theme (before_title / after_title) instead of a fixed h3 tag, and the widget_title filter is applied.
+- **Widget:** The content is no longer passed through wp_kses_post(). Forms, iframes, scripts, SVG, and output added by other plugins through the the_content filter, which used to be removed, are now shown.
+- **Widget:** Only published patterns that are not password protected are shown. Drafts, private or trashed patterns, and posts of other types are no longer shown.
+- **Widget:** A newly added widget shows nothing until you choose a pattern.
+- **Widget:** The global variable $rbui_widget has been removed.
+- **Shortcode:** The shortcode now shows nothing when the slug is empty. It used to list patterns without filtering by slug.
+- **Security:** Added direct access protection to all PHP files.
+- **Readme:** Added usage instructions for the shortcode, the widget, and the PHP functions. Updated the plugin description to say "Patterns".
 
 ### Version 1.0.9
 - **Translation:** Updated the bundled Japanese translation to match the current strings ("Patterns", "Select Pattern", etc.)
