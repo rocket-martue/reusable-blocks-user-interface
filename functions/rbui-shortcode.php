@@ -28,6 +28,9 @@ function rbui_shortcode( $atts ) {
 	if ( ! is_string( $slug ) || '' === trim( $slug ) ) {
 		return '';
 	}
+	// IDs of the patterns being displayed right now. Stops a pattern that contains a shortcode pointing at itself.
+	static $rendering = array();
+
 	ob_start();
 	$args  = array(
 		'post_type' => array( 'wp_block' ),
@@ -37,7 +40,14 @@ function rbui_shortcode( $atts ) {
 	if ( $query->have_posts() ) {
 		while ( $query->have_posts() ) {
 			$query->the_post();
+			// Keep the ID in a variable: shortcodes inside call wp_reset_postdata(), so get_the_ID() may change.
+			$pattern_id = get_the_ID();
+			if ( in_array( $pattern_id, $rendering, true ) ) {
+				continue;
+			}
+			$rendering[] = $pattern_id;
 			the_content();
+			array_pop( $rendering );
 		}
 	}
 	wp_reset_postdata();

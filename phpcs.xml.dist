@@ -36,7 +36,7 @@
 		</properties>
 	</rule>
 
-	<!-- the_rubi_content() is a published function; renaming it would break sites that call it. -->
+	<!-- the_rubi_content() is a published function; renaming it would break sites that call it. the_rbui_content() is named to pair with it. -->
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound">
 		<exclude-pattern>/functions/rbui-functions\.php</exclude-pattern>
 	</rule>
