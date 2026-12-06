@@ -52,7 +52,7 @@ npm install
 
 - `phpcs.xml.dist` の `testVersion` は `8.2-`。プラグインヘッダーの `Requires PHP: 8.2` に合わせている。
 - 改行コードのチェック（`Generic.Files.LineEndings`）は外している。Windows では git の `core.autocrlf` で作業ツリーが CRLF になるため。リポジトリ内の PHP・翻訳ファイルは LF（`readme.txt` と `readme.md` だけは、リポジトリ内でも CRLF）。
-- `the_rubi_content()` は接頭辞 `rbui` に合っていないが、公開済みの関数なので名前は変えず、phpcs の対象から外している。
+- `the_rubi_content()` は接頭辞 `rbui` に合っていないが、公開済みの関数なので名前は変えず、phpcs の対象から外している。`the_rbui_content()` も、これと対にする名前なので、同じく対象から外している。
 
 ## リリース（wordpress.org）
 

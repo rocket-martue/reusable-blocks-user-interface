@@ -42,17 +42,39 @@ Only published patterns that are not password protected are shown.
 
 ### PHP functions
 
+The `rbui_render( $slug )` function returns the pattern as rendered HTML. The blocks are rendered, including dynamic blocks such as the Search block, and the shortcodes in the pattern are expanded.
+
+```php
+<?php echo rbui_render( 'my-pattern' ); ?>
+```
+
+The `the_rbui_content( $slug )` function outputs the same HTML.
+
+```php
+<?php the_rbui_content( 'my-pattern' ); ?>
+```
+
+Both functions show only published patterns that are not password protected. The other `the_content` filters, such as the one that adds `srcset` to images, are not applied.
+
+The following two functions are kept for existing themes. Their output has not changed.
+
 The `rbui_get( $slug )` function returns the content of the pattern as a string. The blocks are not rendered and the `the_content` filters are not applied.
 
 The `the_rubi_content( $slug )` function outputs the same content after passing it through `wp_kses_post()`. Elements that are not allowed in post content, such as forms and scripts, are removed.
 
-Neither function renders blocks, so dynamic blocks that have no saved HTML (for example, the Search block) show nothing. To render the blocks, pass the content through `do_blocks()`:
-
-```php
-<?php echo do_blocks( rbui_get( 'my-pattern' ) ); ?>
-```
+Neither function renders blocks, so dynamic blocks that have no saved HTML (for example, the Search block) show nothing. To render the blocks, use `rbui_render()` instead.
 
 If the pattern is password protected, `rbui_get()` returns the password form instead of the content until the visitor enters the password.
+
+### Differences in the output
+
+| | `[rbui]` shortcode | Widget | `rbui_render()` / `the_rbui_content()` | `rbui_get()` | `the_rubi_content()` |
+| --- | --- | --- | --- | --- | --- |
+| Blocks | Rendered | Rendered | Rendered | Not rendered | Not rendered |
+| Shortcodes in the pattern | Expanded | Expanded | Expanded | Not expanded | Not expanded |
+| Other `the_content` filters | Applied | Applied | Not applied | Not applied | Not applied |
+| `wp_kses_post()` | Not applied | Not applied | Not applied | Not applied | Applied |
+| Password protected pattern | Password form | Nothing | Nothing | Password form | Password form, passed through `wp_kses_post()` |
 
 ## Installation
 
@@ -71,6 +93,13 @@ Open "Patterns" in the admin menu. The "Shortcode" column shows the shortcode, i
 The widget shows only published patterns that are not password protected. Check that a pattern is selected in the widget settings and that the pattern is published.
 
 ## Changelog
+
+### Version 1.2.0
+- **PHP functions:** Added rbui_render( $slug ), which returns the pattern as rendered HTML. The blocks are rendered and the shortcodes in the pattern are expanded. Only published patterns that are not password protected are shown.
+- **PHP functions:** Added the_rbui_content( $slug ), which outputs the same HTML.
+- **PHP functions:** rbui_get() now returns an empty string and the_rubi_content() outputs nothing when the slug is empty. They used to return a pattern that was not specified. Their output has not changed otherwise.
+- **Shortcode:** Improved stability. A pattern is no longer displayed again inside itself.
+- **Readme:** Updated the "PHP functions" section and added "Differences in the output".
 
 ### Version 1.1.1
 - **Readme:** Fixed the "PHP functions" section being displayed as a single code block.

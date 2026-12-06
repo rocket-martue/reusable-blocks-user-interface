@@ -3,7 +3,7 @@ Contributors: rocketmartue
 Tags: reusable blocks, patterns, shortcode, widget
 Requires at least: 6.1
 Tested up to: 7.2
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -38,15 +38,35 @@ Only published patterns that are not password protected are shown.
 
 = PHP functions =
 
+The `rbui_render( $slug )` function returns the pattern as rendered HTML. The blocks are rendered, including dynamic blocks such as the Search block, and the shortcodes in the pattern are expanded.
+
+`<?php echo rbui_render( 'my-pattern' ); ?>`
+
+The `the_rbui_content( $slug )` function outputs the same HTML.
+
+`<?php the_rbui_content( 'my-pattern' ); ?>`
+
+Both functions show only published patterns that are not password protected. The other `the_content` filters, such as the one that adds `srcset` to images, are not applied.
+
+The following two functions are kept for existing themes. Their output has not changed.
+
 The `rbui_get( $slug )` function returns the content of the pattern as a string. The blocks are not rendered and the `the_content` filters are not applied.
 
 The `the_rubi_content( $slug )` function outputs the same content after passing it through `wp_kses_post()`. Elements that are not allowed in post content, such as forms and scripts, are removed.
 
-Neither function renders blocks, so dynamic blocks that have no saved HTML (for example, the Search block) show nothing. To render the blocks, pass the content through `do_blocks()`:
-
-`<?php echo do_blocks( rbui_get( 'my-pattern' ) ); ?>`
+Neither function renders blocks, so dynamic blocks that have no saved HTML (for example, the Search block) show nothing. To render the blocks, use `rbui_render()` instead.
 
 If the pattern is password protected, `rbui_get()` returns the password form instead of the content until the visitor enters the password.
+
+= Differences in the output =
+
+* **Shortcode and widget:** The blocks are rendered, the shortcodes in the pattern are expanded, and all the `the_content` filters are applied.
+* **rbui_render() and the_rbui_content():** The blocks are rendered and the shortcodes in the pattern are expanded. The other `the_content` filters are not applied.
+* **rbui_get():** Nothing is rendered. The saved content is returned as it is.
+* **the_rubi_content():** Nothing is rendered. The saved content is passed through `wp_kses_post()`.
+* **Password protected patterns:** The shortcode shows the password form and `rbui_get()` returns it. The widget, `rbui_render()` and `the_rbui_content()` show nothing.
+
+The same comparison is available as a table in the [readme on GitHub](https://github.com/rocket-martue/reusable-blocks-user-interface#differences-in-the-output).
 
 == Installation ==
 
@@ -65,6 +85,13 @@ Open "Patterns" in the admin menu. The "Shortcode" column shows the shortcode, i
 The widget shows only published patterns that are not password protected. Check that a pattern is selected in the widget settings and that the pattern is published.
 
 == Changelog ==
+
+= 1.2.0 =
+* PHP functions: Added rbui_render( $slug ), which returns the pattern as rendered HTML. The blocks are rendered and the shortcodes in the pattern are expanded. Only published patterns that are not password protected are shown.
+* PHP functions: Added the_rbui_content( $slug ), which outputs the same HTML.
+* PHP functions: rbui_get() now returns an empty string and the_rubi_content() outputs nothing when the slug is empty. They used to return a pattern that was not specified. Their output has not changed otherwise.
+* Shortcode: Improved stability. A pattern is no longer displayed again inside itself.
+* Readme: Updated the "PHP functions" section and added "Differences in the output".
 
 = 1.1.1 =
 * Readme: Fixed the "PHP functions" section being displayed as a single code block.
@@ -104,6 +131,9 @@ The widget shows only published patterns that are not password protected. Check 
 * Previous stable release
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds rbui_render() and the_rbui_content(). rbui_get() and the_rubi_content() now return nothing when the slug is empty. If you are updating from 1.0.9 or earlier: version 1.1.0 rewrote the Patterns widget, so please check your widget areas after updating.
 
 = 1.1.1 =
 Version 1.1.0 rewrote the Patterns widget. If you are updating from 1.0.9 or earlier, the widget title markup and the displayed content may change on your site. Please check your widget areas after updating.
