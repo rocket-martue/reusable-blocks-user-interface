@@ -3,8 +3,7 @@
  * Plugin Name: Reusable Blocks User Interface
  * Plugin URI: https://github.com/rocket-martue/reusable-blocks-user-interface
  * Description: This plugin adds "Patterns" to the admin menu for easy editing. It also allows you to easily insert blocks into your posts using a shortcode.
- * Version: 1.1.0
- * Tested up to: 7.2
+ * Version: 1.1.1
  * Requires at least: 6.1
  * Requires PHP: 8.2
  * Author: Rocket Martue

@@ -3,7 +3,7 @@ Contributors: rocketmartue
 Tags: reusable blocks, patterns, shortcode, widget
 Requires at least: 6.1
 Tested up to: 7.2
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -38,9 +38,9 @@ Only published patterns that are not password protected are shown.
 
 = PHP functions =
 
-`rbui_get( $slug )` returns the content of the pattern as a string. The blocks are not rendered and the `the_content` filters are not applied.
+The `rbui_get( $slug )` function returns the content of the pattern as a string. The blocks are not rendered and the `the_content` filters are not applied.
 
-`the_rubi_content( $slug )` outputs the same content after passing it through `wp_kses_post()`. Elements that are not allowed in post content, such as forms and scripts, are removed.
+The `the_rubi_content( $slug )` function outputs the same content after passing it through `wp_kses_post()`. Elements that are not allowed in post content, such as forms and scripts, are removed.
 
 Neither function renders blocks, so dynamic blocks that have no saved HTML (for example, the Search block) show nothing. To render the blocks, pass the content through `do_blocks()`:
 
@@ -65,6 +65,10 @@ Open "Patterns" in the admin menu. The "Shortcode" column shows the shortcode, i
 The widget shows only published patterns that are not password protected. Check that a pattern is selected in the widget settings and that the pattern is published.
 
 == Changelog ==
+
+= 1.1.1 =
+* Readme: Fixed the "PHP functions" section being displayed as a single code block.
+* Plugin header: Removed the non-standard "Tested up to" line. The value in readme.txt is used instead.
 
 = 1.1.0 =
 * Widget: Rewrote the Patterns widget. Fixed the wrapper tags (before_widget / after_widget) being printed as text.
@@ -100,6 +104,9 @@ The widget shows only published patterns that are not password protected. Check 
 * Previous stable release
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Version 1.1.0 rewrote the Patterns widget. If you are updating from 1.0.9 or earlier, the widget title markup and the displayed content may change on your site. Please check your widget areas after updating.
 
 = 1.1.0 =
 The Patterns widget has been rewritten. The widget title markup and the displayed content may change on your site. Please check your widget areas after updating.

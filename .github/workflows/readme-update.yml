@@ -1,0 +1,61 @@
+name: Update readme on WordPress.org
+
+# Sends only readme.txt (e.g. a new "Tested up to") to WordPress.org without a new version.
+# Run it by hand on main. Always run it as a dry run first and read the differences in the log.
+# See "Updating only the readme" in docs/development.md.
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: 'Dry run: check and show the differences, but send nothing to WordPress.org'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# The same group as deploy.yml, so that the two never run at the same time.
+concurrency:
+  group: deploy-wporg
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    name: Check and preview
+    runs-on: ubuntu-latest
+    steps:
+      # This job does not use any secret.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Check and preview
+        run: bash .github/scripts/readme-update-check.sh
+        env:
+          SLUG: reusable-blocks-user-interface
+
+  send:
+    name: Send readme.txt
+    needs: preview
+    # inputs.dry-run is a boolean here (github.event.inputs.dry-run is a string).
+    # The event name is checked too: with any other trigger inputs.dry-run would be null,
+    # and "null == false" is true in GitHub expressions.
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run == false }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      # Third-party actions are pinned to a commit because this step holds the SVN password.
+      # This action takes its settings from env, not from "with".
+      # It stops without sending if any file other than readme.txt differs in trunk.
+      - name: Update readme
+        uses: 10up/action-wordpress-plugin-asset-update@2480306f6f693672726d08b5917ea114cb2825f7 # 2.2.0
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: reusable-blocks-user-interface
+          SKIP_ASSETS: true

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T06:56:35+00:00\n"
-"Project-Id-Version: Reusable Blocks User Interface 1.1.0\n"
+"POT-Creation-Date: 2026-12-06T08:15:44+00:00\n"
+"Project-Id-Version: Reusable Blocks User Interface 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/reusable-blocks-user-interface\n"
 "X-Domain: reusable-blocks-user-interface\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -30,12 +30,12 @@ msgid "This plugin adds \"Patterns\" to the admin menu for easy editing. It also
 msgstr ""
 
 #. Author of the plugin
-#: reusable-blocks-user-interface.php:19
+#: reusable-blocks-user-interface.php:17
 msgid "Rocket Martue"
 msgstr ""
 
 #. Author URI of the plugin
-#: reusable-blocks-user-interface.php:21
+#: reusable-blocks-user-interface.php:19
 msgid "https://profiles.wordpress.org/rocketmartue/"
 msgstr ""
 
