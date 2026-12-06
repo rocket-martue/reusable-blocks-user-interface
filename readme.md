@@ -1,10 +1,10 @@
 # Reusable Blocks User Interface
 
-Requires at least: 5.7
+Requires at least: 6.1
 
-Tested up to: 6.6
+Tested up to: 7.2
 
-Requires PHP: 7.3
+Requires PHP: 8.2
 
 License: GPLv2 or later
 
@@ -13,6 +13,13 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 This plugin adds "Patterns" to the admin menu for easy editing. It also allows you to easily insert blocks into your posts using a shortcode.
 
 ## Changelog
+
+### Version 1.0.9
+- **Translation:** Updated the bundled Japanese translation to match the current strings ("Patterns", "Select Pattern", etc.)
+- **Compatibility:** Tested up to WordPress 7.2
+- **Requirements:** Now requires WordPress 6.1 or later, the first version that supports PHP 8.2
+- **Readme:** Corrected "Requires PHP" to 8.2 to match the plugin header
+- **Package:** Development files and readme.md are no longer included in the plugin package
 
 ### Version 1.0.8
 - **Security & Performance Improvements:**
